@@ -8,6 +8,12 @@ describe('new Cookie(name, value, [options])', function () {
     assert.equal(cookie.constructor, cookies.Cookie)
   })
 
+  it('should keep a numeric 0 value instead of an empty string', function () {
+    assert.strictEqual(new cookies.Cookie('foo', 0).value, '0')
+    assert.strictEqual(new cookies.Cookie('foo', 0).toString(), 'foo=0')
+    assert.strictEqual(new cookies.Cookie('foo', 42).value, '42')
+  })
+
   it('should throw on invalid name', function () {
     assert.throws(function () {
       new cookies.Cookie('foo\n', 'bar')

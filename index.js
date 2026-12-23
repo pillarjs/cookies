@@ -174,6 +174,10 @@ function Cookie(name, value, attrs) {
     throw new TypeError('argument name is invalid');
   }
 
+  if (typeof value === 'number') {
+    value = String(value)
+  }
+
   if (value && (!fieldContentRegExp.test(value) || RESTRICTED_VALUE_CHARS_REGEXP.test(value))) {
     throw new TypeError('argument value is invalid');
   }
